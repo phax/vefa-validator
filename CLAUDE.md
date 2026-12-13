@@ -13,6 +13,8 @@ mvn -pl validator-core -Dtest=Testing#simpleOk test  # Run a single test method
 make package                               # Makefile shortcut for clean package
 ```
 
+The library version is available at runtime via `no.difi.vefa.validator.api.CVefaValidatorVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via ph-commons `BuildVersionInfo` from `validator-api/src/main/resources/vefa-validator-version.properties`, which Maven fills with `${project.version}` and `${maven.build.timestamp}`; `validator-api/pom.xml` filters `*.properties` resources only - do not add other `.properties` files there containing `${...}` that must stay literal.
+
 Java 21+ required. CI tests on Java 21, 25.
 
 ## Project Structure

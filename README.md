@@ -19,11 +19,12 @@ v2.5.0 - work in progress
 * Changed baseline to Java 21+
 * Code uses Java 21 language features (pattern matching for `instanceof`, switch expressions, text blocks, `List.getFirst`)
 * Updated to ph-schematron 11.0.0 and Saxon-HE 13.1
-* Requires at least ph-commons 12.7.2 and ph-asic 4.1.1
+* Requires at least ph-commons 12.9.2 and ph-asic 4.1.1
 * **Security: the Docker image disables the HotSpot Base64 intrinsic (`-XX:-UseBASE64Intrinsics`) as mitigation for CVE-2026-114938 ("Java2Shell").** `bin/run.sh` now passes the environment variable `JAVA_OPTS` to the JVM
 * The entries of a generic ZIP are now read with `ZipWalker` from ph-commons: content that is not a ZIP archive, a broken archive, more than 10.000 entries or more than 100 MB uncompressed size are reported as `SYSTEM-001` (`FATAL`) instead of being read without limit (or failing with a `NullPointerException`). The limits can be changed with `ZipDeclaration.setSettings`
 * The files of an ASiC-E container are read with the limits of ph-asic 4.1.1; a container that cannot be read is reported as `SYSTEM-001` (`FATAL`) instead of failing with a `NullPointerException`
 * Nested validation is now limited to a nesting depth of 5 (new property `limits.nesting.max_depth`), so that e.g. a ZIP containing itself is not validated endlessly. When the limit is reached, the embedded documents are not validated and the new `SYSTEM-011` (`FATAL`) is reported
+* Added the new class `CVefaValidatorVersion` in `validator-api` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `vefa-validator-version.properties`
 
 v2.4.5 - 2026-10-13
 * Added the system property `vefa.validator.debug.saveSvrl` to store the raw SVRL of each Schematron check as `svrl-<UUID>.xml`. `-Dvefa.validator.debug.saveSvrl=true` uses the current working directory, any other value is used as the (auto-created) target directory, e.g. `-Dvefa.validator.debug.saveSvrl=/svrl`. In Docker pass it via `-e JAVA_TOOL_OPTIONS=...`. For debugging only.
