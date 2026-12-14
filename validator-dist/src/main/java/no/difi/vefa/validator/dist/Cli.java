@@ -1,5 +1,7 @@
 package no.difi.vefa.validator.dist;
 
+import java.util.Arrays;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,9 +20,7 @@ public class Cli
       System.exit (1);
     }
 
-    final String [] realArgs = new String [args.length - 1];
-    for (int i = 1; i < args.length; i++)
-      realArgs[i - 1] = args[i];
+    final String [] realArgs = Arrays.copyOfRange (args, 1, args.length);
 
     switch (args[0])
     {

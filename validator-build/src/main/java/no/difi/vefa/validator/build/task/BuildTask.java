@@ -3,6 +3,7 @@ package no.difi.vefa.validator.build.task;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -67,7 +68,11 @@ public class BuildTask
       {
         try
         {
-          final BuildConfigurations config = (BuildConfigurations) unmarshaller.unmarshal (new FileInputStream (file));
+          final BuildConfigurations config;
+          try (final InputStream aIS = new FileInputStream (file))
+          {
+            config = (BuildConfigurations) unmarshaller.unmarshal (aIS);
+          }
 
           final File configFolder = new File (file.getParent ());
 

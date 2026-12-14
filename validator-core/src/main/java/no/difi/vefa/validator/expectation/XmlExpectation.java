@@ -62,7 +62,7 @@ public class XmlExpectation extends AbstractExpectation
     {
       try
       {
-        if (!p.trim ().isEmpty ())
+        if (!p.isBlank ())
         {
           final String [] r = p.trim ().split (" ");
           if (!target.containsKey (r[0]))
@@ -81,7 +81,7 @@ public class XmlExpectation extends AbstractExpectation
   private void extractList (final String [] parts, final List <String> target)
   {
     for (final String part : parts[1].split ("\\n"))
-      if (!part.trim ().isEmpty ())
+      if (!part.isBlank ())
         target.add (part.trim ());
   }
 }
