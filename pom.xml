@@ -83,14 +83,14 @@
       <dependency>
         <groupId>com.helger.schematron</groupId>
         <artifactId>ph-schematron-bom</artifactId>
-        <version>11.2.1</version>
+        <version>11.2.2</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
       <dependency>
         <groupId>com.helger</groupId>
         <artifactId>ph-asic</artifactId>
-        <version>4.1.1-SNAPSHOT</version>
+        <version>4.1.1</version>
       </dependency>
 
       <!-- Validator -->
